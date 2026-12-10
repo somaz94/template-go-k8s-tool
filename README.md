@@ -70,6 +70,8 @@ mv config/crd/bases/YOUR_GROUP.YOUR_DOMAIN_myresources.yaml \
 mv helm/YOUR_PROJECT helm/my-controller
 ```
 
+`cliff.toml` names this template literally under `[remote.github]` (`owner` and `repo`), so the replace above does not touch it. Set both to the new repository before the first `v*` tag; otherwise the release job's git-cliff step looks up commits in the template repository, fails with a 404, and no GitHub Release is created.
+
 <br/>
 
 ### 3. Initialize Module
